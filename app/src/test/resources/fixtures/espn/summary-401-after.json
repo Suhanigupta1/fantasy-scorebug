@@ -1,0 +1,5 @@
+{"drives": {"previous": [{"plays": [
+  {"id": "1", "type": {"text": "Pass Reception"}, "start": {"team": {"id": "2"}}, "text": "J.Passer pass to S.Swift for 25 yards", "statYardage": 25, "scoringPlay": false}
+]}], "current": {"plays": [
+  {"id": "2", "type": {"text": "Passing Touchdown"}, "start": {"team": {"id": "2"}}, "text": "J.Passer pass to S.Swift for 41 yards, TOUCHDOWN", "statYardage": 41, "scoringPlay": true}
+]}}}

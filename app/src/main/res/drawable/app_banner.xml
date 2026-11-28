@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fire TV / Android TV launchers require a 320x180 banner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180"
+    tools:ignore="VectorRaster">
+    <path android:fillColor="#071726" android:pathData="M0,0h320v180h-320z" />
+    <!-- Same mark as app_icon.xml, centred and scaled to fit. -->
+    <group
+        android:scaleX="0.9"
+        android:scaleY="0.9"
+        android:translateX="73.6"
+        android:translateY="3.6">
+        <path
+            android:fillColor="#13293A"
+            android:strokeColor="#4B6675"
+            android:strokeWidth="3"
+            android:pathData="M44,50h104a16,16 0 0 1 16,16v60a16,16 0 0 1 -16,16h-104a16,16 0 0 1 -16,-16v-60a16,16 0 0 1 16,-16z" />
+        <path android:fillColor="#00D895" android:pathData="M42,72a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" />
+        <path android:fillColor="#7DE0CC" android:pathData="M62,68h60v8h-60z" />
+        <path android:fillColor="#DDE4E8" android:pathData="M44,90h46v24h-46z" />
+        <path android:fillColor="#4B6675" android:pathData="M93,100h6v4h-6z" />
+        <path android:fillColor="#00D895" android:pathData="M102,90h46v24h-46z" />
+        <path android:fillColor="#4B6675" android:pathData="M44,124h72v6h-72z" />
+        <path android:fillColor="#00B87F" android:pathData="M40,160h112v3h-112z" />
+    </group>
+</vector>

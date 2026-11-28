@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The full Fantasy Scorebug palette. Change these to re-theme the app and overlay. -->
+<resources>
+    <!-- Setup screen -->
+    <color name="setup_background">#FF101B29</color>
+    <color name="setup_accent">#FF72E2CC</color>
+    <color name="setup_text">#FFFFFFFF</color>
+    <color name="setup_text_muted">#FFB5C6D1</color>
+    <color name="setup_section">#FFF1D49A</color>
+
+    <!-- Scorebug panel -->
+    <color name="panel_gradient_start">#CD101827</color>
+    <color name="panel_gradient_end">#CD1B2C3C</color>
+    <color name="panel_border">#FF4B6675</color>
+    <color name="panel_title">#FF7DE0CC</color>
+    <color name="panel_text">#FFFFFFFF</color>
+    <color name="panel_status">#FFD2DBE0</color>
+    <color name="panel_starters_header">#FFF1D49A</color>
+    <color name="portrait_fill">#CC344A57</color>
+    <color name="portrait_border">#FF74918F</color>
+
+    <!-- Alert cards -->
+    <color name="alert_points_accent">#FF79DECA</color>
+    <color name="alert_big_play_accent">#FF63DDE4</color>
+    <color name="alert_touchdown_accent">#FFFFC568</color>
+    <color name="alert_gradient_start">#F0152030</color>
+    <color name="alert_gradient_end">#F01B3940</color>
+    <color name="alert_touchdown_gradient_start">#F02A1C16</color>
+    <color name="alert_touchdown_gradient_end">#F0503320</color>
+    <color name="alert_photo_fill">#FF253949</color>
+    <color name="alert_photo_border">#FF496579</color>
+    <color name="alert_detail">#FFE0E9EC</color>
+</resources>

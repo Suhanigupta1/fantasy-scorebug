@@ -1,0 +1,12 @@
+{
+  "season": {"year": 2026},
+  "week": {"number": 7},
+  "events": [
+    {"id": "401", "competitions": [{"status": {"type": {"state": "in"}}, "competitors": [
+      {"team": {"id": "2", "abbreviation": "BUF"}}, {"team": {"id": "20", "abbreviation": "NYJ"}}]}]},
+    {"id": "402", "competitions": [{"status": {"type": {"state": "post"}}, "competitors": [
+      {"team": {"id": "12", "abbreviation": "KC"}}, {"team": {"id": "13", "abbreviation": "LV"}}]}]},
+    {"id": "403", "competitions": [{"status": {"type": {"state": "in"}}, "competitors": [
+      {"team": {"id": "30", "abbreviation": "SEA"}}, {"team": {"id": "31", "abbreviation": "SF"}}]}]}
+  ]
+}

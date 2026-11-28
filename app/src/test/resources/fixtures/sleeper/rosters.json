@@ -1,0 +1,5 @@
+[
+  {"roster_id": 1, "owner_id": "2002", "co_owners": null},
+  {"roster_id": 2, "owner_id": "3003", "co_owners": ["1001"]},
+  {"roster_id": 3, "owner_id": "4004", "co_owners": null}
+]

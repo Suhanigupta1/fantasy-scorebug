@@ -1,0 +1,64 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.fantasyoverlay.tv'
+    compileSdk 35
+
+    defaultConfig {
+        // Keep this ID if you already have an earlier build installed: Android only
+        // upgrades an app in place when the ID and the signing key both match.
+        applicationId 'com.fantasyoverlay.tv'
+        minSdk 23
+        // Fire OS 6 / Android 7.1 is the primary target. Targeting 25 keeps the classic
+        // overlay window type and avoids notification-channel and foreground-service-type
+        // requirements that older Fire TV devices do not need.
+        targetSdk 25
+        versionCode 8
+        versionName '0.5.0'
+    }
+
+    // Release signing is read from environment variables so no secret ever lives in the repo.
+    // CI sets these from GitHub Actions secrets; see docs/RELEASING.md.
+    def releaseKeystore = System.getenv('SCOREBUG_KEYSTORE_FILE')
+    signingConfigs {
+        release {
+            if (releaseKeystore) {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv('SCOREBUG_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('SCOREBUG_KEY_ALIAS')
+                keyPassword System.getenv('SCOREBUG_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (releaseKeystore) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+
+    lint {
+        // targetSdk 25 is deliberate (see above); everything else stays enforced.
+        disable 'ExpiredTargetSdkVersion', 'OldTargetApi'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    // Android's bundled org.json is a stub on the JVM; use the real library in unit tests.
+    testImplementation 'org.json:json:20240303'
+}

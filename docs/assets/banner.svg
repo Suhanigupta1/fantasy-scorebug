@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">Fantasy Scorebug</title>
+  <desc id="desc">Your Sleeper fantasy football matchup, live over anything you watch on Fire TV and Android TV.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071726"/>
+      <stop offset="1" stop-color="#0f2a3a"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#101827" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#1b2c3c" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="td" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2a1c16"/>
+      <stop offset="1" stop-color="#503320"/>
+    </linearGradient>
+    <pattern id="field" width="64" height="360" patternUnits="userSpaceOnUse">
+      <rect width="64" height="360" fill="none"/>
+      <rect x="0" width="2" height="360" fill="#ffffff" fill-opacity="0.035"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="360" rx="24" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#field)"/>
+
+  <!-- Logo mark (same paths as app/src/main/res/drawable/app_icon.xml) -->
+  <g transform="translate(64 82) scale(1.02)">
+    <rect width="192" height="192" rx="36" fill="#071726" stroke="#1d3a4d" stroke-width="2"/>
+    <path fill="#13293a" stroke="#4b6675" stroke-width="3" d="M44,50h104a16,16 0 0 1 16,16v60a16,16 0 0 1 -16,16h-104a16,16 0 0 1 -16,-16v-60a16,16 0 0 1 16,-16z"/>
+    <path fill="#00d895" d="M42,72a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z"/>
+    <path fill="#7de0cc" d="M62,68h60v8h-60z"/>
+    <path fill="#dde4e8" d="M44,90h46v24h-46z"/>
+    <path fill="#4b6675" d="M93,100h6v4h-6z"/>
+    <path fill="#00d895" d="M102,90h46v24h-46z"/>
+    <path fill="#4b6675" d="M44,124h72v6h-72z"/>
+    <path fill="#00b87f" d="M40,160h112v3h-112z"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="300" y="158" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="700" fill="#ffffff" letter-spacing="1">Fantasy Scorebug</text>
+  <text x="302" y="204" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="24" fill="#b5c6d1">Your Sleeper matchup, live over anything you watch.</text>
+  <g font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="600">
+    <rect x="302" y="232" width="104" height="30" rx="15" fill="#0f3b33"/>
+    <text x="354" y="252" text-anchor="middle" fill="#72e2cc">FIRE TV</text>
+    <rect x="416" y="232" width="132" height="30" rx="15" fill="#0f3b33"/>
+    <text x="482" y="252" text-anchor="middle" fill="#72e2cc">ANDROID TV</text>
+    <rect x="558" y="232" width="104" height="30" rx="15" fill="#3a3020"/>
+    <text x="610" y="252" text-anchor="middle" fill="#f1d49a">SLEEPER</text>
+  </g>
+
+  <!-- Mini scorebug -->
+  <g transform="translate(900 58)" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="300" height="132" rx="14" fill="url(#panel)" stroke="#4b6675" stroke-width="1.5"/>
+    <text x="18" y="28" font-size="13" font-weight="700" fill="#7de0cc">DEMO LEAGUE  |  WEEK 7</text>
+    <text x="75" y="62" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Couch Commanders</text>
+    <text x="225" y="62" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Remote Raiders</text>
+    <text x="150" y="98" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">104.60  -  98.30</text>
+    <text x="18" y="120" font-size="11" fill="#d2dbe0">ACTUAL POINTS  |  UPDATED 8:42 PM</text>
+  </g>
+
+  <!-- Touchdown card -->
+  <g transform="translate(860 214)" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+    <rect width="360" height="88" rx="14" fill="url(#td)" stroke="#ffc568" stroke-width="1.5"/>
+    <rect x="14" y="14" width="60" height="60" rx="12" fill="#253949" stroke="#496579"/>
+    <text x="90" y="34" font-size="14" font-weight="700" fill="#ffc568">TOUCHDOWN</text>
+    <text x="90" y="58" font-size="21" font-weight="700" fill="#ffffff">Jordan Vale</text>
+    <text x="90" y="78" font-size="12" font-weight="600" fill="#e0e9ec">41 YARDS</text>
+  </g>
+</svg>

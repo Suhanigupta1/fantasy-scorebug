@@ -1,0 +1,5 @@
+[
+  {"roster_id": 1, "matchup_id": 4, "points": 88.5, "starters": ["9001", "9003"], "players_points": {"9001": 20.5, "9003": 12.0}},
+  {"roster_id": 2, "matchup_id": 4, "points": 101.25, "starters": ["9002", "0", "9999"], "players_points": {"9002": 31.25}},
+  {"roster_id": 3, "matchup_id": null, "points": 0, "starters": [], "players_points": {}}
+]

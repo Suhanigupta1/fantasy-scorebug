@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fantasy Scorebug mark: a tiny scorebug with a live dot and two score bars. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="192"
+    android:viewportHeight="192">
+    <path android:fillColor="#071726" android:pathData="M0,0h192v192h-192z" />
+    <group android:name="mark">
+        <path
+            android:fillColor="#13293A"
+            android:strokeColor="#4B6675"
+            android:strokeWidth="3"
+            android:pathData="M44,50h104a16,16 0 0 1 16,16v60a16,16 0 0 1 -16,16h-104a16,16 0 0 1 -16,-16v-60a16,16 0 0 1 16,-16z" />
+        <path android:fillColor="#00D895" android:pathData="M42,72a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" />
+        <path android:fillColor="#7DE0CC" android:pathData="M62,68h60v8h-60z" />
+        <path android:fillColor="#DDE4E8" android:pathData="M44,90h46v24h-46z" />
+        <path android:fillColor="#4B6675" android:pathData="M93,100h6v4h-6z" />
+        <path android:fillColor="#00D895" android:pathData="M102,90h46v24h-46z" />
+        <path android:fillColor="#4B6675" android:pathData="M44,124h72v6h-72z" />
+    </group>
+    <path android:fillColor="#00B87F" android:pathData="M40,160h112v3h-112z" />
+</vector>

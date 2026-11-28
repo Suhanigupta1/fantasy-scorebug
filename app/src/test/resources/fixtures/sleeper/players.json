@@ -1,0 +1,5 @@
+{
+  "9001": {"full_name": "Sam Swift", "first_name": "Sam", "last_name": "Swift", "team": "BUF", "position": "WR"},
+  "9002": {"full_name": "Riley Runner", "first_name": "Riley", "last_name": "Runner", "team": "KC", "position": "RB"},
+  "9003": {"full_name": "Quinn Arm", "first_name": "Quinn", "last_name": "Arm", "team": "WAS", "position": "QB"}
+}

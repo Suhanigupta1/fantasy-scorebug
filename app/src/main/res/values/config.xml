@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Build-time defaults for Fantasy Scorebug.
+
+    Everything here can also be changed on the TV from the app's setup screen, or over adb
+    (see docs/CONFIGURATION.md). Edit this file when you want your own build to arrive
+    pre-configured, for example for a family TV that should "just work".
+-->
+<resources>
+    <!-- Sleeper username to load on first launch. Leave empty to ask on the TV. -->
+    <string name="config_default_sleeper_username" translatable="false"></string>
+
+    <!-- Sleeper league ID to use on first launch. Leave empty to pick from your leagues. -->
+    <string name="config_default_league_id" translatable="false"></string>
+
+    <!-- NFL season, e.g. 2026. Leave empty to follow the current season reported by Sleeper. -->
+    <string name="config_default_season" translatable="false"></string>
+
+    <!-- Where the scorebug sits: TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT or BOTTOM_RIGHT. -->
+    <string name="config_default_corner" translatable="false">TOP_LEFT</string>
+
+    <!-- Whether the "your starters" list is shown under the score. -->
+    <bool name="config_default_show_starters">true</bool>
+
+    <!-- Whether ESPN play-by-play alerts (big plays, touchdowns) are on. -->
+    <bool name="config_default_play_alerts">true</bool>
+
+    <!-- How often scores are refreshed. Be kind to the free APIs: 30 seconds minimum. -->
+    <integer name="config_refresh_interval_seconds">60</integer>
+
+    <!-- Scorebug width in dp at 100% size. -->
+    <integer name="config_panel_width_dp">240</integer>
+
+    <!-- The app the setup screen suggests opening after starting the scorebug. -->
+    <string name="config_suggested_player_app" translatable="false">your streaming app</string>
+</resources>

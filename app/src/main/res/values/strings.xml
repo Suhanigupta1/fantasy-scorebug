@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fantasy Scorebug</string>
+    <string name="remote_service_label">Fantasy Scorebug remote shortcuts</string>
+    <string name="remote_service_description">Watches for the remote buttons you assign so they can hide the scorebug or collapse its starters list. No other keys are read or stored.</string>
+
+    <!-- Setup screen -->
+    <string name="setup_title">FANTASY SCOREBUG  ·  %1$s</string>
+    <string name="setup_tagline">Your Sleeper matchup, live over anything you watch.</string>
+    <string name="section_league">1 · YOUR LEAGUE</string>
+    <string name="section_scoreboard">2 · SCOREBOARD</string>
+    <string name="section_look">3 · LOOK &amp; FEEL</string>
+    <string name="section_alerts">4 · ALERTS</string>
+    <string name="section_remote">5 · REMOTE SHORTCUTS</string>
+
+    <string name="label_username">Sleeper username</string>
+    <string name="hint_username">e.g. your_sleeper_name</string>
+    <string name="demo_hint">No Sleeper account handy? Enter demo to try it with a sample league.</string>
+    <string name="label_season">Season (leave blank for the current one)</string>
+    <string name="hint_season">e.g. 2026</string>
+    <string name="label_league">League</string>
+    <string name="button_find_leagues">FIND MY LEAGUES</string>
+    <string name="league_none">No league selected yet</string>
+    <string name="status_finding_leagues">Looking up leagues for %1$s…</string>
+    <plurals name="status_leagues_found">
+        <item quantity="one">Found %1$d league. It\'s selected; press START / APPLY.</item>
+        <item quantity="other">Found %1$d leagues. Pick one, then START / APPLY.</item>
+    </plurals>
+    <string name="status_no_leagues">No %1$s leagues found for %2$s.</string>
+    <string name="status_lookup_failed">Couldn\'t reach Sleeper: %1$s</string>
+    <string name="status_need_username">Enter your Sleeper username first.</string>
+    <string name="status_league_selected">League set: %1$s</string>
+    <string name="status_configured_by_intent">Settings applied from launch command.</string>
+
+    <string name="button_start">START / APPLY SCOREBOARD</string>
+    <string name="button_stop">STOP SCOREBOARD</string>
+    <string name="button_toggle_overlay">HIDE / SHOW SCOREBUG</string>
+    <string name="button_toggle_starters">COLLAPSE / EXPAND STARTERS</string>
+    <string name="status_started">Started. Press Home and open %1$s.</string>
+    <string name="status_stopped">Scoreboard stopped.</string>
+    <string name="status_need_league">Choose a league first (step 1).</string>
+
+    <string name="label_position">Position</string>
+    <string name="label_width">Scorebug size</string>
+    <string name="label_duration">Alert duration</string>
+    <string name="label_animation">Animation</string>
+
+    <string name="label_play_alerts">ESPN play-by-play alerts</string>
+    <string name="label_threshold">Minimum player points change</string>
+    <string name="label_yards">Big play minimum distance</string>
+    <string name="button_preview_touchdown">PREVIEW TOUCHDOWN ALERT</string>
+    <string name="button_preview_big_play">PREVIEW BIG PLAY ALERT</string>
+    <string name="button_preview_points">PREVIEW POINTS ALERT</string>
+    <string name="status_preview">Preview on screen. No live event was generated.</string>
+
+    <string name="button_enable_remote">OPEN ACCESSIBILITY SETTINGS</string>
+    <string name="button_assign_hide">ASSIGN A BUTTON: HIDE / SHOW</string>
+    <string name="button_assign_starters">ASSIGN A BUTTON: COLLAPSE / EXPAND</string>
+    <string name="button_clear_shortcuts">CLEAR REMOTE SHORTCUTS</string>
+    <string name="status_press_button">Now press the remote button you want to use (within 30 seconds). Remote shortcuts must be enabled in Accessibility settings.</string>
+    <string name="status_shortcuts_cleared">Remote shortcuts cleared.</string>
+    <string name="remote_hint">Tip: buttons such as app shortcut keys work best. Back, Home and the D-pad are never captured.</string>
+
+    <string name="footer_note">Changes apply when you press START / APPLY. Player alerts come from Sleeper point changes. Play alerts use ESPN play-by-play and only fire when a starter can be matched confidently. Fantasy Scorebug is not affiliated with Sleeper, ESPN or the NFL.</string>
+
+    <string name="permission_ok">Overlay permission enabled.</string>
+    <string name="permission_missing">Overlay permission is off. See the README section \"Allow the overlay\".</string>
+
+    <!-- Choice labels -->
+    <string name="corner_top_left">Top left</string>
+    <string name="corner_top_right">Top right</string>
+    <string name="corner_bottom_left">Bottom left</string>
+    <string name="corner_bottom_right">Bottom right</string>
+    <string name="animation_off">Off</string>
+    <string name="animation_reduced">Reduced</string>
+    <string name="animation_normal">Normal</string>
+    <string name="choice_on">On</string>
+    <string name="choice_off">Off</string>
+    <string name="format_percent">%1$d%%</string>
+    <plurals name="format_seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <string name="format_points">%1$.1f points</string>
+    <plurals name="format_yards">
+        <item quantity="one">%1$d yard</item>
+        <item quantity="other">%1$d yards</item>
+    </plurals>
+
+    <!-- Overlay -->
+    <string name="overlay_connecting">CONNECTING</string>
+    <string name="overlay_provider">SLEEPER</string>
+    <string name="overlay_title">%1$s   |   WEEK %2$d</string>
+    <string name="overlay_updated">ACTUAL POINTS   |   UPDATED %1$s</string>
+    <string name="overlay_offline">OFFLINE   |   LAST AVAILABLE SCORE</string>
+    <string name="overlay_not_configured">OPEN FANTASY SCOREBUG TO SET UP</string>
+    <string name="overlay_bye">BYE</string>
+    <string name="overlay_starters">YOUR STARTERS</string>
+    <string name="overlay_empty_slot">Empty slot</string>
+    <string name="notification_text">Fantasy scoreboard active</string>
+
+    <!-- Alerts -->
+    <string name="alert_points">POINTS UPDATE</string>
+    <string name="alert_big_reception">BIG RECEPTION</string>
+    <string name="alert_big_run">BIG RUN</string>
+    <string name="alert_touchdown">TOUCHDOWN</string>
+    <string name="alert_points_detail">+%1$.2f FANTASY PTS   |   %2$.2f TOTAL</string>
+    <string name="alert_yards_detail">%1$d YARDS</string>
+    <string name="alert_scoring_play">SCORING PLAY</string>
+    <string name="alert_sample_player">SAMPLE PLAYER</string>
+    <string name="alert_preview_detail">PREVIEW   |   NOT A LIVE EVENT</string>
+
+    <!-- Remote shortcut toasts -->
+    <string name="toast_choose_other_button">Choose a different button. Back, Home and the D-pad can\'t be assigned.</string>
+    <string name="toast_already_assigned">That button is already assigned to the other shortcut.</string>
+    <string name="toast_shortcut_saved">Shortcut saved: %1$s</string>
+</resources>

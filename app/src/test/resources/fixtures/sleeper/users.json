@@ -1,0 +1,6 @@
+[
+  {"user_id": "1001", "display_name": "Test Coach", "avatar": "abc123", "metadata": {}},
+  {"user_id": "2002", "display_name": "Rival Ron", "avatar": "def456", "metadata": {"team_name": "Ron's Rockets", "avatar": "https://sleepercdn.com/uploads/team-ron.jpg"}},
+  {"user_id": "3003", "display_name": "Coach Co", "avatar": null, "metadata": {"team_name": "Shared Squad"}},
+  {"user_id": "4004", "display_name": "Bye Bill", "avatar": "ghi789", "metadata": {}}
+]
