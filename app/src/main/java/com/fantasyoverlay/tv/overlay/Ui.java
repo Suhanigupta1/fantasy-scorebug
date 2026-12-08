@@ -5,13 +5,16 @@ import android.graphics.PixelFormat;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
+import android.view.View;
 import android.view.WindowManager;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 /** Small view-building helpers shared by the overlay windows. */
 final class Ui {
-    private static final float CORNER_RADIUS_DP = 12f;
-    private static final float BORDER_DP = 1f;
+    /** Wide enough that any overlay box with this radius reads as a pill. */
+    static final float PILL_RADIUS_DP = 999f;
+    private static final String CONDENSED = "sans-serif-condensed";
 
     private Ui() {
     }
@@ -24,24 +27,47 @@ final class Ui {
         return context.getColor(colorRes);
     }
 
+    /** Condensed text, like a TV sports graphic. */
     static TextView text(Context context, CharSequence value, float sp, int color, boolean bold) {
         TextView view = new TextView(context);
         view.setText(value);
         view.setTextColor(color);
         view.setTextSize(sp);
-        if (bold) {
-            view.setTypeface(Typeface.create("sans-serif-condensed", Typeface.BOLD));
-        }
+        view.setIncludeFontPadding(false);
+        view.setTypeface(Typeface.create(CONDENSED, bold ? Typeface.BOLD : Typeface.NORMAL));
         return view;
     }
 
-    /** A rounded, left-to-right gradient with a thin border. */
-    static GradientDrawable rounded(Context context, int startColor, int endColor, int borderColor) {
-        GradientDrawable drawable = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT, new int[] {startColor, endColor});
-        drawable.setCornerRadius(dp(context, CORNER_RADIUS_DP));
-        drawable.setStroke(dp(context, BORDER_DP), borderColor);
+    /** A flat rounded box. */
+    static GradientDrawable box(Context context, int fill, float radiusDp) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(fill);
+        drawable.setCornerRadius(dp(context, radiusDp));
         return drawable;
+    }
+
+    /** A flat rounded box with a border. */
+    static GradientDrawable outlined(Context context, int fill, float radiusDp, int stroke, float strokeDp) {
+        GradientDrawable drawable = box(context, fill, radiusDp);
+        drawable.setStroke(dp(context, strokeDp), stroke);
+        return drawable;
+    }
+
+    static GradientDrawable oval(int fill) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setShape(GradientDrawable.OVAL);
+        drawable.setColor(fill);
+        return drawable;
+    }
+
+    /** Adds {@code child} to a horizontal row with a gap before it, keeping any size it already has. */
+    static void addSpaced(LinearLayout row, View child, int gapPx) {
+        LinearLayout.LayoutParams params = child.getLayoutParams() instanceof LinearLayout.LayoutParams
+                ? (LinearLayout.LayoutParams) child.getLayoutParams()
+                : new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.leftMargin = row.getChildCount() == 0 ? 0 : gapPx;
+        row.addView(child, params);
     }
 
     /** A window that floats over other apps and never takes focus or touches. */

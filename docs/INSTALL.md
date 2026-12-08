@@ -94,8 +94,8 @@ Install the new APK over the old one with `adb install -r`. Your settings are ke
 |---|---|
 | `INSTALL_FAILED_UPDATE_INCOMPATIBLE` | The installed copy was signed with a different key. Uninstall it first (`adb uninstall com.fantasyoverlay.tv`) or install a build signed with the same key. |
 | The scorebug never appears | Grant the overlay permission (step 3) and press **START / APPLY** again. |
-| "OPEN FANTASY SCOREBUG TO SET UP" | No username or league is saved yet. |
-| "OFFLINE \| LAST AVAILABLE SCORE" | The last refresh failed. It retries every minute. Check the TV's internet connection and the username. |
+| "OPEN APP TO SET UP" | No username or league is saved yet. |
+| "OFFLINE" | The last refresh failed. It retries every minute. Check the TV's internet connection and the username. |
 | "Sleeper user … not found" | Use your Sleeper *username*, not your display name. |
 | "You don't own a team in this league" | That league belongs to the username's account, but no roster lists it as owner or co-owner. |
 | Remote button does nothing | Re-enable the accessibility service; Fire OS can turn it off after an app update. |

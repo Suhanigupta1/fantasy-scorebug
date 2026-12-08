@@ -28,17 +28,17 @@
 ---
 
 <p align="center">
-  <img src="docs/assets/scorebug-live.png" alt="The scorebug in the top-left corner showing both teams, the score and your starters, with a points update alert at the bottom of the screen" width="90%">
-  <br><sub>Live in demo mode: the scorebug tracks both teams and your starters while a points alert slides in.</sub>
+  <img src="docs/assets/scorebug-live.png" alt="A compact score chip in the top-left corner with both team avatars and the score, a starters card underneath with position tags, points and a team logo for the defense, and a points alert card below it" width="90%">
+  <br><sub>Demo mode: the score chip, your starters with photos and team logos, and a points alert sliding in underneath.</sub>
 </p>
 
 ## ✨ Features
 
 | | |
 |---|---|
-| 🏈 **Live matchup scorebug** | Your team, your opponent, both avatars and the score, refreshed every minute and pinned to the corner you choose. |
-| 📋 **Your starters at a glance** | Every starter with headshot and points so far. Collapse it to a compact score with one button. |
-| 🔔 **Points alerts** | A card slides in whenever a starter on *either* team gains points, with the change and their new total. |
+| 🏈 **Live score chip** | Your team, your opponent, both avatars and the score in one compact pill, refreshed every minute and pinned to the corner you choose. |
+| 📋 **Your starters at a glance** | Every starter with their photo, position and points so far, and team logos for defenses. Collapse it to just the chip with one button. |
+| 🔔 **Points alerts** | A card slides in next to the scorebug whenever a starter on *either* team gains points, with the change and their new total. |
 | 💥 **Big play & touchdown alerts** | Optional ESPN play-by-play matching flags big receptions, big runs and touchdowns by your starters. |
 | 🎮 **Remote shortcuts** | Assign spare remote buttons to hide the scorebug or collapse the starters list, without leaving your show. |
 | 🎨 **Make it yours** | Position, size, alert duration, animation intensity and thresholds on the TV; colours, defaults and text in plain resource files. |
@@ -49,8 +49,8 @@
 <summary><b>More screenshots</b></summary>
 <br>
 <p align="center">
-  <img src="docs/assets/alert-touchdown.png" alt="A gold touchdown alert card at the bottom of the screen" width="80%"><br>
-  <sub>Touchdown alerts get a larger gold card.</sub>
+  <img src="docs/assets/alert-touchdown.png" alt="The collapsed score chip in the corner and a gold-bordered touchdown banner at the bottom of the screen" width="80%"><br>
+  <sub>Touchdowns get a larger gold banner (shown here with the preview button and the starters list collapsed).</sub>
 </p>
 <p align="center">
   <img src="docs/assets/setup-screen.png" alt="The setup screen with Sleeper username, season and league picker" width="80%"><br>
@@ -177,7 +177,7 @@ The overlay permission is almost always the cause; the setup screen tells you wh
 </details>
 
 <details>
-<summary><b>It says "OFFLINE | LAST AVAILABLE SCORE".</b></summary>
+<summary><b>It says "OFFLINE".</b></summary>
 
 The last refresh failed (network, or Sleeper was unreachable). It retries every minute and keeps showing the last good score meanwhile. Check the username and league in the setup screen if it persists.
 </details>

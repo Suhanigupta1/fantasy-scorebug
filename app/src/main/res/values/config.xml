@@ -28,8 +28,8 @@
     <!-- How often scores are refreshed. Be kind to the free APIs: 30 seconds minimum. -->
     <integer name="config_refresh_interval_seconds">60</integer>
 
-    <!-- Scorebug width in dp at 100% size. -->
-    <integer name="config_panel_width_dp">240</integer>
+    <!-- Width in dp of the starters card under the score chip, at 100% size. -->
+    <integer name="config_panel_width_dp">300</integer>
 
     <!-- The app the setup screen suggests opening after starting the scorebug. -->
     <string name="config_suggested_player_app" translatable="false">your streaming app</string>

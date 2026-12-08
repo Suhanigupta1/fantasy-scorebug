@@ -159,4 +159,10 @@ public class SleeperProviderTest {
         assertEquals("", provider.playerPhotoUrl("0"));
         assertEquals("", provider.playerPhotoUrl("../x"));
     }
+
+    @Test
+    public void defensesUseTheirTeamLogo() {
+        assertEquals("https://sleepercdn.com/images/team_logos/nfl/buf.png", provider.playerPhotoUrl("BUF"));
+        assertEquals("https://sleepercdn.com/images/team_logos/nfl/kc.png", provider.playerPhotoUrl("KC"));
+    }
 }

@@ -48,22 +48,26 @@
     <text x="610" y="252" text-anchor="middle" fill="#f1d49a">SLEEPER</text>
   </g>
 
-  <!-- Mini scorebug -->
-  <g transform="translate(900 58)" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
-    <rect width="300" height="132" rx="14" fill="url(#panel)" stroke="#4b6675" stroke-width="1.5"/>
-    <text x="18" y="28" font-size="13" font-weight="700" fill="#7de0cc">DEMO LEAGUE  |  WEEK 7</text>
-    <text x="75" y="62" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Couch Commanders</text>
-    <text x="225" y="62" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">Remote Raiders</text>
-    <text x="150" y="98" font-size="30" font-weight="700" fill="#ffffff" text-anchor="middle">104.60  -  98.30</text>
-    <text x="18" y="120" font-size="11" fill="#d2dbe0">ACTUAL POINTS  |  UPDATED 8:42 PM</text>
+  <!-- Mini score chip (matches the app's ScoreboardPanel) -->
+  <g transform="translate(856 70)" font-family="Roboto Condensed, Arial Narrow, Segoe UI, sans-serif">
+    <rect width="392" height="64" rx="32" fill="#0a0f18" fill-opacity="0.93"/>
+    <circle cx="34" cy="32" r="22" fill="#72e2cc"/>
+    <text x="34" y="39" font-size="18" font-weight="700" fill="#0a0f18" text-anchor="middle">CC</text>
+    <text x="66" y="43" font-size="30" font-weight="700" fill="#72e2cc" textLength="98" lengthAdjust="spacingAndGlyphs">104.60</text>
+    <text x="174" y="40" font-size="20" fill="#8a97a6">&#8211;</text>
+    <text x="194" y="43" font-size="30" font-weight="700" fill="#c9d3dc" textLength="82" lengthAdjust="spacingAndGlyphs">98.30</text>
+    <circle cx="312" cy="32" r="22" fill="#3a4757"/>
+    <text x="312" y="39" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">RR</text>
+    <text x="344" y="38" font-size="14" fill="#8a97a6" textLength="34">WK 7</text>
   </g>
 
-  <!-- Touchdown card -->
-  <g transform="translate(860 214)" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
-    <rect width="360" height="88" rx="14" fill="url(#td)" stroke="#ffc568" stroke-width="1.5"/>
-    <rect x="14" y="14" width="60" height="60" rx="12" fill="#253949" stroke="#496579"/>
-    <text x="90" y="34" font-size="14" font-weight="700" fill="#ffc568">TOUCHDOWN</text>
-    <text x="90" y="58" font-size="21" font-weight="700" fill="#ffffff">Jordan Vale</text>
-    <text x="90" y="78" font-size="12" font-weight="600" fill="#e0e9ec">41 YARDS</text>
+  <!-- Touchdown banner -->
+  <g transform="translate(900 168)" font-family="Roboto Condensed, Arial Narrow, Segoe UI, sans-serif">
+    <rect width="348" height="112" rx="20" fill="#0a0f18" fill-opacity="0.95" stroke="#ffc568" stroke-width="3"/>
+    <circle cx="62" cy="56" r="34" fill="#1c2b3a"/>
+    <text x="62" y="64" font-size="22" font-weight="700" fill="#c9d3dc" text-anchor="middle">JV</text>
+    <text x="116" y="40" font-size="15" font-weight="700" fill="#ffc568" letter-spacing="3">TOUCHDOWN</text>
+    <text x="116" y="74" font-size="32" font-weight="700" fill="#ffffff">Jordan Vale</text>
+    <text x="116" y="98" font-size="15" fill="#a9b6c2">41-yard play</text>
   </g>
 </svg>

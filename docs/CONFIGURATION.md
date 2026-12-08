@@ -13,8 +13,8 @@ Fantasy Scorebug can be configured in three places:
 | Sleeper username | text | — | Your login username. `demo` loads the fictional demo league. |
 | Season | 4-digit year or blank | blank | Blank follows Sleeper's current season. Used to list leagues and to ask ESPN for the right week. |
 | League | picker | — | Filled by **FIND MY LEAGUES**. Auto-selected if you're in exactly one. |
-| Position | Top left · Top right · Bottom left · Bottom right | Top left | Alerts always appear bottom-centre. |
-| Scorebug size | 75% · 100% · 125% | 100% | Capped at one third of the screen width. |
+| Position | Top left · Top right · Bottom left · Bottom right | Top left | Points and big-play cards stack beside the scorebug; touchdowns appear bottom-centre. |
+| Scorebug size | 75% · 100% · 125% | 100% | Scales the score chip, starters card and alerts. The starters card and alert cards are capped at one third of the screen width. |
 | Alert duration | 3 · 5 · 8 · 12 seconds | 5 seconds | How long each card stays up. Cards queue (up to 30). |
 | Animation | Off · Reduced · Normal | Normal | Off disables the score fade and card slide entirely. |
 | ESPN play-by-play alerts | On · Off | On | Big receptions, big runs and touchdowns. Skipped in demo mode. |
@@ -62,7 +62,7 @@ The overlay service isn't exported, so these work from `adb` (as the shell user)
 | `config_default_show_starters` | `true` | Starters list expanded on first run. |
 | `config_default_play_alerts` | `true` | ESPN play alerts on first run. |
 | `config_refresh_interval_seconds` | `60` | Minimum 30. Please be gentle with free APIs. |
-| `config_panel_width_dp` | `240` | Scorebug width at 100% size. |
+| `config_panel_width_dp` | `300` | Starters card width at 100% size. The score chip sizes itself. |
 | `config_suggested_player_app` | "your streaming app" | Wording in "Started. Press Home and open …". |
 
 Saved on-screen choices always win over these defaults.

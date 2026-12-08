@@ -8,26 +8,33 @@
     <color name="setup_text_muted">#FFB5C6D1</color>
     <color name="setup_section">#FFF1D49A</color>
 
-    <!-- Scorebug panel -->
-    <color name="panel_gradient_start">#CD101827</color>
-    <color name="panel_gradient_end">#CD1B2C3C</color>
-    <color name="panel_border">#FF4B6675</color>
-    <color name="panel_title">#FF7DE0CC</color>
-    <color name="panel_text">#FFFFFFFF</color>
-    <color name="panel_status">#FFD2DBE0</color>
-    <color name="panel_starters_header">#FFF1D49A</color>
-    <color name="portrait_fill">#CC344A57</color>
-    <color name="portrait_border">#FF74918F</color>
+    <!-- Scorebug: the score chip and the starters card under it -->
+    <color name="overlay_surface">#ED0A0F18</color>
+    <color name="overlay_accent">#FF72E2CC</color>
+    <color name="overlay_on_accent">#FF04342C</color>
+    <color name="overlay_text">#FFFFFFFF</color>
+    <color name="overlay_text_muted">#FFB5C6D1</color>
+    <color name="overlay_label">#FF9FB2C1</color>
+    <color name="overlay_separator">#FF6F8394</color>
+    <color name="overlay_opponent_avatar">#FF3E4D5C</color>
+    <color name="overlay_photo_fill">#FF1C2B3A</color>
 
-    <!-- Alert cards -->
-    <color name="alert_points_accent">#FF79DECA</color>
-    <color name="alert_big_play_accent">#FF63DDE4</color>
+    <!-- Position tags in the starters card -->
+    <color name="position_qb_fill">#FF3D2A4D</color>
+    <color name="position_qb_text">#FFE0B8FF</color>
+    <color name="position_rb_fill">#FF1F3D33</color>
+    <color name="position_rb_text">#FF9FE1CB</color>
+    <color name="position_wr_fill">#FF1D3550</color>
+    <color name="position_wr_text">#FFB5D4F4</color>
+    <color name="position_te_fill">#FF4A3320</color>
+    <color name="position_te_text">#FFFAC775</color>
+    <color name="position_other_fill">#FF33373D</color>
+    <color name="position_other_text">#FFD3D6DA</color>
+
+    <!-- Alerts: points and big-play cards stack under the chip; touchdowns get a banner -->
+    <color name="alert_surface">#F20A0F18</color>
+    <color name="alert_avatar_fill">#FF1D3550</color>
+    <color name="alert_points_accent">#FF72E2CC</color>
+    <color name="alert_big_play_accent">#FF7CB7FF</color>
     <color name="alert_touchdown_accent">#FFFFC568</color>
-    <color name="alert_gradient_start">#F0152030</color>
-    <color name="alert_gradient_end">#F01B3940</color>
-    <color name="alert_touchdown_gradient_start">#F02A1C16</color>
-    <color name="alert_touchdown_gradient_end">#F0503320</color>
-    <color name="alert_photo_fill">#FF253949</color>
-    <color name="alert_photo_border">#FF496579</color>
-    <color name="alert_detail">#FFE0E9EC</color>
 </resources>

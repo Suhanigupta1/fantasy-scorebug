@@ -31,11 +31,11 @@ Useful while developing:
 ```bash
 # Start the scorebug in demo mode
 adb shell am start -n com.fantasyoverlay.tv/.MainActivity --es sleeper_username demo --es league_id 1 --ez start true
-# Fire a preview alert (TOUCHDOWN, BIG_RECEPTION, BIG_RUN or POINTS)
-adb shell am startservice -n com.fantasyoverlay.tv/.overlay.OverlayService -a com.fantasyoverlay.tv.PREVIEW --es kind TOUCHDOWN
 # Watch the app's logs
 adb logcat | grep -E "OverlayService|SleeperProvider|EspnPlayFeed|AlertPresenter|ImageLoader"
 ```
+
+To see an alert card without waiting for a game, use the **Preview** buttons at the bottom of the setup screen (touchdown, big play, points).
 
 ## Project tour
 
@@ -43,7 +43,7 @@ Start with [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). In short:
 
 | You want to change… | Look in… |
 |---|---|
-| What the scorebug looks like | `overlay/ScoreboardPanel`, `res/values/colors.xml` |
+| What the scorebug looks like | `overlay/ScoreboardPanel`, `overlay/Avatar`, `res/values/colors.xml` |
 | How alert cards look and animate | `overlay/AlertPresenter` |
 | When points alerts fire | `scoring/ScoreTracker` |
 | How plays are matched to players | `plays/PlayMonitor` |

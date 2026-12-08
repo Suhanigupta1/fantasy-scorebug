@@ -32,6 +32,7 @@ public final class SleeperProvider implements LeagueProvider {
     static final String API = "https://api.sleeper.app/v1";
     private static final String AVATAR_THUMBS = "https://sleepercdn.com/avatars/thumbs/";
     private static final String PLAYER_THUMBS = "https://sleepercdn.com/content/nfl/players/thumb/";
+    private static final String TEAM_LOGOS = "https://sleepercdn.com/images/team_logos/nfl/";
     private static final String CDN_PREFIX = "https://sleepercdn.com/";
 
     private static final Pattern USERNAME = Pattern.compile("[A-Za-z0-9_.-]{1,40}");
@@ -112,9 +113,17 @@ public final class SleeperProvider implements LeagueProvider {
 
     @Override
     public String playerPhotoUrl(String playerId) {
+        if (PlayerInfo.isTeamDefenseId(playerId)) {
+            return teamLogoUrl(playerId);
+        }
         return SAFE_ID.matcher(playerId).matches() && !"0".equals(playerId)
                 ? PLAYER_THUMBS + playerId + ".jpg"
                 : "";
+    }
+
+    /** The NFL team's logo on Sleeper's CDN, for an abbreviation such as "BUF". */
+    static String teamLogoUrl(String team) {
+        return PlayerInfo.isTeamDefenseId(team) ? TEAM_LOGOS + team.toLowerCase(java.util.Locale.US) + ".png" : "";
     }
 
     // ---- Lookups (cached for the life of the provider) -------------------------------------

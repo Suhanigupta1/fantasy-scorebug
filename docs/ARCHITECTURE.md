@@ -26,10 +26,12 @@ com.fantasyoverlay.tv
 │   └── PlayMonitor         Matches plays to starters (conservatively) → big play / TD alerts
 ├── overlay/
 │   ├── OverlayService      Foreground service: owns the windows and the refresh loop
-│   ├── ScoreboardPanel     The always-on scorebug view
+│   ├── ScoreboardPanel     The always-on score chip and starters card
 │   ├── AlertPresenter      Queues and animates alert cards
-│   ├── ImageLoader         Memory + disk cache for avatars and headshots
-│   └── Ui                  View helpers (dp, text, rounded backgrounds, overlay window params)
+│   ├── Avatar              Round photo with an initials fallback (fits team logos for defenses)
+│   ├── Initials            "Jordan Vale" → "JV"
+│   ├── ImageLoader         Memory + disk cache for avatars, headshots and team logos
+│   └── Ui                  View helpers (dp, text, pill and rounded backgrounds, overlay window params)
 ├── remote/
 │   └── RemoteShortcutService  Optional accessibility service for remote-button shortcuts
 └── net/
@@ -78,7 +80,7 @@ Rules that keep this simple and safe:
 | | `/v1/user/<id>/leagues/nfl/<season>` | **FIND MY LEAGUES** |
 | | `/v1/league/<id>`, `/rosters`, `/users`, `/matchups/<week>` | Every refresh (league name once) |
 | | `/v1/players/nfl` | Once per service start (large; names and teams) |
-| `sleepercdn.com` | avatars and headshots | Once per image, then cached on disk |
+| `sleepercdn.com` | avatars, headshots and team logos | Once per image, then cached on disk |
 | `site.api.espn.com` | NFL scoreboard and game summaries | Every refresh, only for live games with your starters |
 
 No analytics, no crash reporting, no accounts.

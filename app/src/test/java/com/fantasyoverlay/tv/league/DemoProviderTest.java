@@ -31,9 +31,9 @@ public class DemoProviderTest {
         assertEquals(1, demo.findLeagues("demo", "2026").size());
         MatchupSnapshot snapshot = demo.loadMatchup("demo", DemoProvider.LEAGUE_ID, 7);
 
-        assertEquals(8, snapshot.mine.starters.size());
+        assertEquals(9, snapshot.mine.starters.size());
         assertFalse(snapshot.isBye());
-        assertEquals(16, snapshot.allStarterPlayers().size());
+        assertEquals(18, snapshot.allStarterPlayers().size());
     }
 
     @Test

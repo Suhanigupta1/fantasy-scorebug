@@ -15,8 +15,8 @@ android {
         // overlay window type and avoids notification-channel and foreground-service-type
         // requirements that older Fire TV devices do not need.
         targetSdk 25
-        versionCode 8
-        versionName '0.5.0'
+        versionCode 9
+        versionName '0.6.0'
     }
 
     // Release signing is read from environment variables so no secret ever lives in the repo.

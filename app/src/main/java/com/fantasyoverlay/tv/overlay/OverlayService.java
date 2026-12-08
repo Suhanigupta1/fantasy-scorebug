@@ -21,10 +21,7 @@ import com.fantasyoverlay.tv.plays.EspnPlayFeed;
 import com.fantasyoverlay.tv.scoring.ScoreTracker;
 import com.fantasyoverlay.tv.settings.AppSettings;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -109,17 +106,17 @@ public class OverlayService extends Service {
         windows = (WindowManager) getSystemService(WINDOW_SERVICE);
         startForeground(NOTIFICATION_ID, notification());
 
-        panel = new ScoreboardPanel(this, images, provider);
+        panel = new ScoreboardPanel(this, images, provider, settings);
         startersVisible = settings.showStarters();
         panel.setStartersVisible(startersVisible);
         try {
-            windows.addView(panel.view(), panel.layoutParams(settings));
+            windows.addView(panel.view(), panel.layoutParams());
         } catch (RuntimeException e) {
             Log.e(TAG, "Overlay permission missing or window rejected", e);
             stopSelf();
             return false;
         }
-        alerts = new AlertPresenter(this, windows, images, provider, settings, ui);
+        alerts = new AlertPresenter(this, windows, images, provider, settings, panel, ui);
         active = true;
         ui.post(refreshLoop);
         return true;
@@ -143,11 +140,10 @@ public class OverlayService extends Service {
             if (!snapshot.leagueName.equals(settings.leagueName())) {
                 settings.setLeagueName(snapshot.leagueName);
             }
-            String time = new SimpleDateFormat("h:mm a", Locale.US).format(new Date());
             boolean animate = settings.animation() != AppSettings.Animation.OFF;
             ui.post(() -> {
                 if (active) {
-                    panel.render(snapshot, time, animate);
+                    panel.render(snapshot, animate);
                     alerts.enqueue(changes);
                 }
             });

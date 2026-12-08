@@ -29,12 +29,12 @@ public final class DemoProvider implements LeagueProvider {
     private static final String[][] MY_STARTERS = {
             {"d1", "Jordan Vale", "QB"}, {"d2", "Marcus Hale", "RB"}, {"d3", "Tyrese Banks", "RB"},
             {"d4", "Devon Price", "WR"}, {"d5", "Eli Navarro", "WR"}, {"d6", "Owen Clarke", "TE"},
-            {"d7", "Andre Fields", "FLEX"}, {"d8", "Luca Moretti", "K"},
+            {"d7", "Andre Fields", "FLEX"}, {"d8", "Luca Moretti", "K"}, {"BUF", "Buffalo Bills", "DEF"},
     };
     private static final String[][] THEIR_STARTERS = {
             {"d11", "Cam Whitfield", "QB"}, {"d12", "Isaiah Cole", "RB"}, {"d13", "Ray Dorsey", "RB"},
             {"d14", "Nico Alvarez", "WR"}, {"d15", "Grant Holloway", "WR"}, {"d16", "Sam Ortega", "TE"},
-            {"d17", "Victor Lane", "FLEX"}, {"d18", "Theo Brandt", "K"},
+            {"d17", "Victor Lane", "FLEX"}, {"d18", "Theo Brandt", "K"}, {"KC", "Kansas City Chiefs", "DEF"},
     };
 
     private final Random random;
@@ -47,8 +47,8 @@ public final class DemoProvider implements LeagueProvider {
 
     DemoProvider(Random random) {
         this.random = random;
-        myPoints = new double[] {14.2, 9.8, 6.1, 11.4, 3.9, 5.0, 7.3, 4.0};
-        theirPoints = new double[] {17.6, 12.3, 2.8, 8.9, 10.1, 1.7, 6.6, 3.0};
+        myPoints = new double[] {14.2, 9.8, 6.1, 11.4, 3.9, 5.0, 7.3, 4.0, 6.0};
+        theirPoints = new double[] {17.6, 12.3, 2.8, 8.9, 10.1, 1.7, 6.6, 3.0, 2.0};
     }
 
     @Override
@@ -72,7 +72,8 @@ public final class DemoProvider implements LeagueProvider {
 
     @Override
     public String playerPhotoUrl(String playerId) {
-        return "";
+        // Demo players are fictional and have no photos; the demo defenses are real teams.
+        return SleeperProvider.teamLogoUrl(playerId);
     }
 
     /** A couple of random starters gain between 0.5 and 6.5 points. */
@@ -90,7 +91,8 @@ public final class DemoProvider implements LeagueProvider {
         double total = 0;
         for (int i = 0; i < roster.length; i++) {
             String[] parts = roster[i][1].split(" ", 2);
-            PlayerInfo player = new PlayerInfo(roster[i][0], roster[i][1], parts[0], parts[1], "", roster[i][2]);
+            String team = "DEF".equals(roster[i][2]) ? roster[i][0] : "";
+            PlayerInfo player = new PlayerInfo(roster[i][0], roster[i][1], parts[0], parts[1], team, roster[i][2]);
             starters.add(new StarterLine(player, points[i]));
             total += points[i];
         }

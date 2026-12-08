@@ -5,6 +5,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-07
+
+A redesigned, smaller scorebug.
+
+### Added
+- **Player photos in the starters list**, with initials while a photo loads or when a player has none.
+- **Team logos for defenses**, in the starters list and in alert cards, with the full team name ("Buffalo Bills" instead of "BUF").
+- **Position tags** (QB, RB, WR, TE, FLEX, K, DEF) in the starters list.
+- Demo league defenses, so you can see a logo without an account.
+
+### Changed
+- **New minimal score chip**: both team avatars, the score and the week in one compact pill. The leading score is highlighted.
+- The starters list is now a separate card under the chip, 300 dp wide (still capped at a third of the screen).
+- Points and big-play alerts are compact cards that slide in next to the scorebug instead of across the bottom of the screen; touchdowns keep a larger gold banner.
+- Shorter status text: `OFFLINE`, `OPEN APP TO SET UP`.
+
 ## [0.5.0] - 2026-11-27
 
 First open-source release, renamed from *Fantasy Tracker* to **Fantasy Scorebug**.
@@ -50,5 +66,6 @@ Released as *Fantasy Overlay TV*.
 - ESPN play-by-play matching for big plays and touchdowns, with baseline suppression of old plays.
 - Big-play distance setting; portrait caching.
 
-[Unreleased]: https://github.com/itsmfz/fantasy-scorebug/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/itsmfz/fantasy-scorebug/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/itsmfz/fantasy-scorebug/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/itsmfz/fantasy-scorebug/releases/tag/v0.5.0

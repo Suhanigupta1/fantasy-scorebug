@@ -8,23 +8,34 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.fantasyoverlay.tv.R;
 import com.fantasyoverlay.tv.league.LeagueProvider;
 import com.fantasyoverlay.tv.model.Alert;
+import com.fantasyoverlay.tv.model.PlayerInfo;
 import com.fantasyoverlay.tv.settings.AppSettings;
 
 import java.util.ArrayDeque;
 import java.util.List;
 
-/** Shows alert cards one at a time at the bottom of the screen. Main thread only. */
+/**
+ * Shows alerts one at a time. Points and big-play cards stack beside the scorebug; touchdowns
+ * get a centred banner at the bottom of the screen. Main thread only.
+ */
 final class AlertPresenter {
     private static final String TAG = "AlertPresenter";
     private static final int MAX_QUEUED = 30;
-    private static final int BOTTOM_MARGIN_DP = 28;
+    private static final int EDGE_MARGIN_DP = 16;
+    private static final int BANNER_BOTTOM_MARGIN_DP = 40;
+    private static final int CARD_WIDTH_DP = 300;
+    private static final int CARD_AVATAR_DP = 40;
+    private static final int BANNER_NAME_MAX_DP = 560;
+    private static final int CARD_SLIDE_DP = 40;
+    private static final int BANNER_RISE_DP = 85;
+    private static final float TITLE_LETTER_SPACING = 0.1f;
+    private static final float BANNER_LETTER_SPACING = 0.16f;
     private static final long REDUCED_ANIMATION_MS = 150;
     private static final long TOUCHDOWN_ANIMATION_MS = 500;
     private static final long NORMAL_ANIMATION_MS = 320;
@@ -34,19 +45,23 @@ final class AlertPresenter {
     private final ImageLoader images;
     private final LeagueProvider provider;
     private final AppSettings settings;
+    private final ScoreboardPanel anchor;
     private final Handler ui;
+    private final float scale;
     private final ArrayDeque<Alert> queue = new ArrayDeque<>();
     private View showing;
     private boolean stopped;
 
-    AlertPresenter(Context context, WindowManager windows, ImageLoader images,
-                   LeagueProvider provider, AppSettings settings, Handler ui) {
+    AlertPresenter(Context context, WindowManager windows, ImageLoader images, LeagueProvider provider,
+                   AppSettings settings, ScoreboardPanel anchor, Handler ui) {
         this.context = context;
         this.windows = windows;
         this.images = images;
         this.provider = provider;
         this.settings = settings;
+        this.anchor = anchor;
         this.ui = ui;
+        this.scale = settings.widthPercent() / 100f;
     }
 
     void enqueue(List<Alert> alerts) {
@@ -77,91 +92,158 @@ final class AlertPresenter {
             return;
         }
         Alert alert = queue.remove();
-        View card = buildCard(alert);
-        WindowManager.LayoutParams params = Ui.overlayParams(Ui.dp(context, widthDp(alert.kind)));
-        params.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
-        params.y = Ui.dp(context, BOTTOM_MARGIN_DP);
+        boolean banner = alert.kind == Alert.Kind.TOUCHDOWN;
+        View view = banner ? buildBanner(alert) : buildCard(alert);
+        WindowManager.LayoutParams params = banner ? bannerParams() : cardParams();
         try {
-            windows.addView(card, params);
+            windows.addView(view, params);
         } catch (RuntimeException e) {
             Log.e(TAG, "Could not show alert", e);
             showNext();
             return;
         }
-        showing = card;
-        animateIn(card, alert.kind);
+        showing = view;
+        if (banner) {
+            animateIn(view, 0, Ui.dp(context, BANNER_RISE_DP), TOUCHDOWN_ANIMATION_MS);
+        } else {
+            int slide = Ui.dp(context, CARD_SLIDE_DP);
+            animateIn(view, anchor.isOnLeft() ? -slide : slide, 0, NORMAL_ANIMATION_MS);
+        }
         ui.postDelayed(() -> {
-            if (showing == card) {
-                removeQuietly(card);
+            if (showing == view) {
+                removeQuietly(view);
                 showing = null;
             }
             showNext();
         }, settings.alertSeconds() * 1000L);
     }
 
-    private View buildCard(Alert alert) {
-        boolean touchdown = alert.kind == Alert.Kind.TOUCHDOWN;
-        boolean big = alert.kind.isBig();
-        int accent = Ui.color(context, touchdown ? R.color.alert_touchdown_accent
-                : big ? R.color.alert_big_play_accent : R.color.alert_points_accent);
+    private WindowManager.LayoutParams cardParams() {
+        WindowManager.LayoutParams params = Ui.overlayParams(
+                Math.min(px(CARD_WIDTH_DP), ScoreboardPanel.maxWidthPx(context)));
+        params.gravity = anchor.cornerGravity();
+        params.x = Ui.dp(context, EDGE_MARGIN_DP);
+        params.y = anchor.stackOffsetPx();
+        return params;
+    }
 
+    private WindowManager.LayoutParams bannerParams() {
+        WindowManager.LayoutParams params = Ui.overlayParams(WindowManager.LayoutParams.WRAP_CONTENT);
+        params.gravity = Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL;
+        params.y = Ui.dp(context, BANNER_BOTTOM_MARGIN_DP);
+        return params;
+    }
+
+    /** Points and big plays: avatar, what happened, who, and the change on the right. */
+    private View buildCard(Alert alert) {
+        int accent = Ui.color(context, alert.kind == Alert.Kind.POINTS
+                ? R.color.alert_points_accent : R.color.alert_big_play_accent);
         LinearLayout row = new LinearLayout(context);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        int padV = Ui.dp(context, big ? 12 : 8);
-        row.setPadding(Ui.dp(context, 12), padV, Ui.dp(context, 16), padV);
-        row.setBackground(Ui.rounded(context,
-                Ui.color(context, touchdown ? R.color.alert_touchdown_gradient_start : R.color.alert_gradient_start),
-                Ui.color(context, touchdown ? R.color.alert_touchdown_gradient_end : R.color.alert_gradient_end),
-                accent));
+        row.setPadding(px(14), px(10), px(14), px(10));
+        row.setBackground(Ui.box(context, Ui.color(context, R.color.alert_surface), 12));
 
-        ImageView photo = new ImageView(context);
-        photo.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        photo.setBackground(Ui.rounded(context, Ui.color(context, R.color.alert_photo_fill),
-                Ui.color(context, R.color.alert_photo_fill), Ui.color(context, R.color.alert_photo_border)));
-        int photoSize = Ui.dp(context, big ? 64 : 48);
-        row.addView(photo, new LinearLayout.LayoutParams(photoSize, photoSize));
-        if (!alert.playerId.isEmpty()) {
-            images.load(photo, provider.playerPhotoUrl(alert.playerId));
-        }
+        Avatar avatar = new Avatar(context, px(CARD_AVATAR_DP), 14 * scale,
+                Ui.color(context, R.color.alert_avatar_fill), accent);
+        avatar.show(alert.playerName, photoUrl(alert), images, PlayerInfo.isTeamDefenseId(alert.playerId));
+        row.addView(avatar.view());
 
         LinearLayout labels = new LinearLayout(context);
         labels.setOrientation(LinearLayout.VERTICAL);
-        labels.setPadding(Ui.dp(context, 12), 0, 0, 0);
-        labels.addView(Ui.text(context, context.getString(titleFor(alert.kind)), big ? 14 : 11, accent, true));
-        TextView name = Ui.text(context, alert.playerName, big ? 21 : 16, Ui.color(context, R.color.panel_text), true);
+        TextView title = Ui.text(context, context.getString(titleFor(alert.kind)), 11 * scale, accent, true);
+        title.setLetterSpacing(TITLE_LETTER_SPACING);
+        labels.addView(title);
+        TextView name = Ui.text(context, alert.playerName, 17 * scale, Ui.color(context, R.color.overlay_text), true);
         name.setSingleLine(true);
         name.setEllipsize(TextUtils.TruncateAt.END);
+        name.setPadding(0, px(2), 0, px(2));
         labels.addView(name);
-        labels.addView(Ui.text(context, detailFor(alert), 12, Ui.color(context, R.color.alert_detail), true));
-        row.addView(labels, new LinearLayout.LayoutParams(0, -2, 1f));
+        labels.addView(Ui.text(context, cardDetail(alert), 12 * scale, Ui.color(context, R.color.overlay_label), false));
+        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
+        labelParams.leftMargin = px(12);
+        row.addView(labels, labelParams);
+
+        String value = cardValue(alert);
+        if (!value.isEmpty()) {
+            TextView valueView = Ui.text(context, value, 22 * scale, accent, true);
+            LinearLayout.LayoutParams valueParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            valueParams.leftMargin = px(12);
+            row.addView(valueView, valueParams);
+        }
         return row;
     }
 
-    private void animateIn(View card, Alert.Kind kind) {
-        AppSettings.Animation animation = settings.animation();
-        if (animation == AppSettings.Animation.OFF) {
-            return;
-        }
-        card.setAlpha(0f);
-        if (animation == AppSettings.Animation.NORMAL) {
-            card.setTranslationY(Ui.dp(context, kind.isBig() ? 85 : 50));
-        }
-        long duration = animation == AppSettings.Animation.REDUCED ? REDUCED_ANIMATION_MS
-                : kind == Alert.Kind.TOUCHDOWN ? TOUCHDOWN_ANIMATION_MS : NORMAL_ANIMATION_MS;
-        card.animate().translationY(0f).alpha(1f).setDuration(duration)
-                .setInterpolator(new DecelerateInterpolator()).start();
+    /** Touchdowns: a centred banner with a gold border. */
+    private View buildBanner(Alert alert) {
+        int accent = Ui.color(context, R.color.alert_touchdown_accent);
+        LinearLayout box = new LinearLayout(context);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        box.setPadding(px(36), px(18), px(36), px(18));
+        box.setBackground(Ui.outlined(context, Ui.color(context, R.color.alert_surface), 16, accent, 2));
+
+        TextView title = Ui.text(context, context.getString(R.string.alert_touchdown), 14 * scale, accent, true);
+        title.setLetterSpacing(BANNER_LETTER_SPACING);
+        box.addView(title);
+        TextView name = Ui.text(context, alert.playerName, 34 * scale, Ui.color(context, R.color.overlay_text), true);
+        name.setSingleLine(true);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        name.setMaxWidth(px(BANNER_NAME_MAX_DP));
+        name.setPadding(0, px(6), 0, px(6));
+        box.addView(name);
+        box.addView(Ui.text(context, playDetail(alert), 15 * scale, Ui.color(context, R.color.overlay_text_muted), false));
+        return box;
     }
 
-    private String detailFor(Alert alert) {
+    private String photoUrl(Alert alert) {
+        return alert.playerId.isEmpty() ? "" : provider.playerPhotoUrl(alert.playerId);
+    }
+
+    /** The big number on the right of a card: points gained, or yards on a play. */
+    private String cardValue(Alert alert) {
         if (alert.preview) {
-            return context.getString(R.string.alert_preview_detail);
+            return "";
         }
         if (alert.kind == Alert.Kind.POINTS) {
-            return context.getString(R.string.alert_points_detail, alert.pointsDelta, alert.pointsTotal);
+            return context.getString(R.string.alert_points_delta, alert.pointsDelta);
+        }
+        return alert.yards > 0 ? context.getString(R.string.alert_yards_value, alert.yards) : "";
+    }
+
+    private String cardDetail(Alert alert) {
+        if (!alert.preview && alert.kind == Alert.Kind.POINTS) {
+            return context.getString(R.string.alert_points_total, alert.pointsTotal);
+        }
+        return playDetail(alert);
+    }
+
+    private String playDetail(Alert alert) {
+        if (alert.preview) {
+            return context.getString(R.string.alert_preview_detail);
         }
         return alert.yards > 0
                 ? context.getString(R.string.alert_yards_detail, alert.yards)
                 : context.getString(R.string.alert_scoring_play);
+    }
+
+    private void animateIn(View view, float fromX, float fromY, long normalMs) {
+        AppSettings.Animation animation = settings.animation();
+        if (animation == AppSettings.Animation.OFF) {
+            return;
+        }
+        view.setAlpha(0f);
+        if (animation == AppSettings.Animation.NORMAL) {
+            view.setTranslationX(fromX);
+            view.setTranslationY(fromY);
+        }
+        long duration = animation == AppSettings.Animation.REDUCED ? REDUCED_ANIMATION_MS : normalMs;
+        view.animate().translationX(0f).translationY(0f).alpha(1f).setDuration(duration)
+                .setInterpolator(new DecelerateInterpolator()).start();
+    }
+
+    private int px(float dp) {
+        return Ui.dp(context, dp * scale);
     }
 
     private static int titleFor(Alert.Kind kind) {
@@ -176,10 +258,6 @@ final class AlertPresenter {
             default:
                 return R.string.alert_points;
         }
-    }
-
-    private static int widthDp(Alert.Kind kind) {
-        return kind == Alert.Kind.TOUCHDOWN ? 460 : kind.isBig() ? 420 : 360;
     }
 
     private void removeQuietly(View view) {
